@@ -5,11 +5,11 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-11-29",
+  "lastPublishDate": "2026-11-30",
   "lastPublishedByCategory": {
     "work": "2026-11-28",
     "study": "2026-11-29",
-    "life": "2026-11-27"
+    "life": "2026-11-30"
   },
   "topics": [
     {
@@ -104,9 +104,9 @@
       "id": 12,
       "category": "life",
       "topic": "把一周时间记下来，才知道时间去哪了",
-      "slug": null,
-      "status": "pending",
-      "publishedDate": null
+      "slug": "weekly-time-tracking-reveals-waste",
+      "status": "published",
+      "publishedDate": "2026-11-30"
     },
     {
       "id": 13,
