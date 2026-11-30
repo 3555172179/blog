@@ -26,7 +26,7 @@ I expected to find that work took up most of my weekday hours. It did, but not i
 
 I also found a pattern I had been denying. Every evening around nine, I told myself I would read for an hour. The log showed I actually read for about twenty minutes, then spent the rest of the time rereading the same two pages while my mind wandered to work problems from that day. I was not resting and I was not working. I was in a fog.
 
-The motorcycle commute was the only block that never got fragmented. Thirty minutes each way, every day, rain or shine. The log made that consistency visible in a way I had never appreciated before.
+The motorcycle commute was the only block that never got fragmented. Twelve minutes each way, every day, rain or shine. Two kilometers of road I could ride with my eyes closed, plus the small rituals around it: jacket, helmet, warm up the engine, park, lock it. The log made that consistency visible in a way I had never appreciated before.
 
 ## The Cost Of Not Knowing
 
@@ -36,4 +36,4 @@ The real cost was not the hours themselves. It was the story I had been telling 
 
 I have stopped tracking every half hour now. The week was enough. But I still keep the notebook on my desk, open to the last page. When I catch myself saying I have no time, I look at those pages and remember what the time actually went to. Most of it went to small decisions and half hearted transitions. That is not a schedule problem. That is an attention problem.
 
-The motorcycle ride home takes the same thirty minutes whether I am paying attention or not. The time passes either way. The difference is what I do with the space around it.
+The motorcycle ride home takes the same twelve minutes whether I am paying attention or not. The time passes either way. The difference is what I do with the space around it.
