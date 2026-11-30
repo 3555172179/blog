@@ -27,6 +27,23 @@ const listHref = localePath(collection === 'blog' ? '/blog' : '/notes', locale);
 const backLabel = collection === 'blog' ? ui.blog.back : ui.notes.back;
 const postPath = localePath(collection === 'blog' ? `/blog/${post.id}/` : `/notes/${post.id}/`, locale);
 const postUrl = new URL(postPath, SITE.url).toString();
+const tagHref = (tag: string) => localePath(`/tags/${encodeURIComponent(tag)}/`, locale);
+
+// 文章结构化数据：让 Google 明确这是 Article，而不是普通聚合页
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  ...(post.data.updatedDate ? { dateModified: post.data.updatedDate.toISOString() } : {}),
+  inLanguage: locale === 'en' ? 'en' : 'zh-CN',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+  author: { '@type': 'Person', name: SITE.author ?? 'Bruce Yu' },
+  publisher: { '@type': 'Organization', name: SITE.title },
+  ...(post.data.tags.length ? { keywords: post.data.tags.join(', ') } : {}),
+  url: postUrl,
+};
 ---
 
 <BaseLayout
@@ -36,6 +53,7 @@ const postUrl = new URL(postPath, SITE.url).toString();
   containerClass="max-w-6xl"
   locale={locale}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
   {/* 窄屏：TOC 在文章之上；桌面：TOC 在右侧吸顶，滚动时保留在视野中。 */}
   <div class="flex flex-col-reverse xl:flex-row gap-6 xl:gap-12">
     <article class="prose dark:prose-invert max-w-none flex-1 min-w-0">
@@ -71,9 +89,9 @@ const postUrl = new URL(postPath, SITE.url).toString();
           }
           {
             post.data.tags.map((t: string) => (
-              <span class="b-tag-chip">
+              <a href={tagHref(t)} class="b-tag-chip hover:b-bg-yellow transition-colors">
                 #{t}
-              </span>
+              </a>
             ))
           }
         </div>

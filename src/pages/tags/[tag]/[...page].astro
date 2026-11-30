@@ -41,7 +41,7 @@ export const getStaticPaths: GetStaticPaths = async ({ paginate }) => {
 const { page, tag, total } = Astro.props;
 ---
 
-<BaseLayout title={`#${tag} - 第 ${page.currentPage} 页`} description={`标签 ${tag} 下的文章与笔记`} locale={locale}>
+<BaseLayout title={`#${tag} - 第 ${page.currentPage} 页`} description={`标签 ${tag} 下的文章与笔记`} locale={locale} noindex>
   <header class="mb-16">
     <a
       href={localePath('/tags', locale)}

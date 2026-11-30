@@ -12,6 +12,7 @@ interface Props {
   type?: 'website' | 'article';
   containerClass?: string;
   locale?: Locale;
+  noindex?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   type = 'website',
   containerClass = 'max-w-3xl',
   locale = detectLocale(Astro.url.pathname),
+  noindex = false,
 } = Astro.props;
 
 const ui = t(locale);
@@ -44,6 +46,7 @@ const ogLocale = locale === 'en' ? 'en_US' : 'zh_CN';
     <title>{fullTitle}</title>
     <meta name="description" content={baseDesc} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     {/* hreflang for SEO 双语索引 */}
     <link rel="alternate" hreflang="zh-CN" href={alt('zh')} />

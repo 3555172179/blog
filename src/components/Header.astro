@@ -13,7 +13,6 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const navItems = [
   { href: localePath('/', locale), label: ui.nav.home, match: localePath('/', locale) },
   { href: localePath('/blog', locale), label: ui.nav.blog, match: localePath('/blog', locale) },
-  { href: localePath('/notes', locale), label: ui.nav.notes, match: localePath('/notes', locale) },
   { href: localePath('/tags', locale), label: ui.nav.tags, match: localePath('/tags', locale) },
 ];
 const norm = (s: string) => (s === '/' ? '/' : s.replace(/\/$/, ''));
