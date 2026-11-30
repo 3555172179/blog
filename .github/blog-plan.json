@@ -5,9 +5,9 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-11-30",
+  "lastPublishDate": "2026-12-01",
   "lastPublishedByCategory": {
-    "work": "2026-11-28",
+    "work": "2026-12-01",
     "study": "2026-11-29",
     "life": "2026-11-30"
   },
@@ -112,9 +112,9 @@
       "id": 13,
       "category": "work",
       "topic": "收到询盘，第一句话怎么回",
-      "slug": null,
-      "status": "pending",
-      "publishedDate": null
+      "slug": "inquiry-first-reply-tips",
+      "status": "published",
+      "publishedDate": "2026-12-01"
     },
     {
       "id": 14,
