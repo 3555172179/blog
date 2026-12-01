@@ -5,10 +5,10 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-12-01",
+  "lastPublishDate": "2026-12-02",
   "lastPublishedByCategory": {
     "work": "2026-12-01",
-    "study": "2026-11-29",
+    "study": "2026-12-02",
     "life": "2026-11-30"
   },
   "topics": [
@@ -120,9 +120,9 @@
       "id": 14,
       "category": "study",
       "topic": "背单词：从\"认识\"到\"会用\"差在哪",
-      "slug": null,
-      "status": "pending",
-      "publishedDate": null
+      "slug": "vocabulary-recognition-to-usage-gap",
+      "status": "published",
+      "publishedDate": "2026-12-02"
     },
     {
       "id": 15,
