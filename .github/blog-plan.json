@@ -5,11 +5,11 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-12-02",
+  "lastPublishDate": "2026-12-03",
   "lastPublishedByCategory": {
     "work": "2026-12-01",
     "study": "2026-12-02",
-    "life": "2026-11-30"
+    "life": "2026-12-03"
   },
   "topics": [
     {
@@ -128,9 +128,9 @@
       "id": 15,
       "category": "life",
       "topic": "小习惯坚持不下去，是因为目标太大",
-      "slug": null,
-      "status": "pending",
-      "publishedDate": null
+      "slug": "small-habits-fail-big-goals",
+      "status": "published",
+      "publishedDate": "2026-12-03"
     },
     {
       "id": 16,
