@@ -31,6 +31,42 @@ function daysBetween(a, b) {
   return Math.round((new Date(b) - new Date(a)) / 86400000);
 }
 
+// 北京时间 20:00 到 22:00 之间随机选一个时刻。Asia/Shanghai 固定 UTC+8，无夏令时。
+// 定时任务在 19:55 触发，这里睡到目标时刻再发；手动触发则立即发布。
+// 返回 false 表示本期已过发布窗口，今天不再补发。
+async function waitForRandomPublishTime() {
+  if (!process.env.GITHUB_ACTIONS) {
+    log('not running in CI, skipping random publish-time wait');
+    return true;
+  }
+  if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
+    log('manual trigger, skipping random publish-time wait');
+    return true;
+  }
+  const now = Date.now();
+  const sh = new Date(now + 8 * 3600 * 1000);
+  const base = Date.UTC(sh.getUTCFullYear(), sh.getUTCMonth(), sh.getUTCDate(), 12, 0, 0); // 20:00 CST
+  const windowEnd = base + 120 * 60 * 1000; // 22:00 CST
+
+  // 定时任务被大幅延迟，已经过了 22:00：宁可今天不发，也不要半夜冒出一篇
+  if (now >= windowEnd) {
+    log('publish window (20:00-22:00 CST) already closed, skipping today');
+    return false;
+  }
+  if (now >= base) {
+    log('already inside publish window, publishing now');
+    return true;
+  }
+
+  const target = base + Math.floor(Math.random() * 120) * 60 * 1000; // 20:00 至 21:59
+  const waitMs = target - now;
+  const hh = String(new Date(target + 8 * 3600 * 1000).getUTCHours()).padStart(2, '0');
+  const mm = String(new Date(target + 8 * 3600 * 1000).getUTCMinutes()).padStart(2, '0');
+  log(`waiting ${Math.round(waitMs / 60000)} min until ${hh}:${mm} CST`);
+  await new Promise((r) => setTimeout(r, waitMs));
+  return true;
+}
+
 // ---------- LLM ----------
 async function pickModel(settings) {
   const models = await cloud.llm.models.list();
@@ -196,6 +232,9 @@ async function main() {
     }
   }
   log('target topic:', target.id, target.category, target.topic);
+
+  // 决定要发之后，再等到北京时间 20:00 到 22:00 之间的随机时刻
+  if (!(await waitForRandomPublishTime())) return;
 
   const model = await pickModel(settings);
   log('using model:', model);

@@ -8,18 +8,11 @@ on:
         required: false
         default: "false"
   schedule:
-    # Times are UTC; CST = UTC+8, all slots land between 08:00 and 21:30 CST.
-    # The script itself decides (randomly) whether a trigger actually publishes,
-    # producing a 1-to-2-day interval with irregular publish times.
-    - cron: "23 0 * * *"   # 08:23 CST
-    - cron: "47 1 * * *"   # 09:47 CST
-    - cron: "11 3 * * *"   # 11:11 CST
-    - cron: "53 4 * * *"   # 12:53 CST
-    - cron: "37 6 * * *"   # 14:37 CST
-    - cron: "59 7 * * *"   # 15:59 CST
-    - cron: "33 9 * * *"   # 17:33 CST
-    - cron: "41 11 * * *"  # 19:41 CST
-    - cron: "7 13 * * *"   # 21:07 CST
+    # 只留一个触发点：11:55 UTC = 19:55 CST。
+    # 脚本启动后会在 20:00 到 22:00（北京时间）之间随机挑一个时刻，
+    # 睡到那个点再生成并发布，所以实际发布时间每天不固定。
+    # 是否发布仍由脚本按 1 到 2 天的间隔随机决定。
+    - cron: "55 11 * * *"
 
 concurrency:
   group: blog-publish
@@ -31,7 +24,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
 
