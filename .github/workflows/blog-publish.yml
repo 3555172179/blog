@@ -8,11 +8,16 @@ on:
         required: false
         default: "false"
   schedule:
-    # 只留一个触发点：11:55 UTC = 19:55 CST。
-    # 脚本启动后会在 20:00 到 22:00（北京时间）之间随机挑一个时刻，
-    # 睡到那个点再生成并发布，所以实际发布时间每天不固定。
-    # 是否发布仍由脚本按 1 到 2 天的间隔随机决定。
-    - cron: "55 11 * * *"
+    # 触发点直接落在北京时间 20:00-22:00（UTC 12:00-14:00）窗口内，
+    # 不再依赖单个触发点醒来后长睡两小时——GitHub 常把 cron 延迟数小时，
+    # 长睡会撞上 job 超时而被取消（12/04-12/06 就是这样断更的）。
+    # 是否发布仍由脚本按 1 到 2 天的间隔决定，且按日期固定，不会一天内反复翻盘。
+    - cron: "3 12 * * *"    # 20:03 CST
+    - cron: "13 12 * * *"   # 20:13 CST
+    - cron: "37 12 * * *"   # 20:37 CST
+    - cron: "59 12 * * *"   # 20:59 CST
+    - cron: "23 13 * * *"   # 21:23 CST
+    - cron: "47 13 * * *"   # 21:47 CST
 
 concurrency:
   group: blog-publish
@@ -24,7 +29,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 

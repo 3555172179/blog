@@ -31,9 +31,20 @@ function daysBetween(a, b) {
   return Math.round((new Date(b) - new Date(a)) / 86400000);
 }
 
-// 北京时间 20:00 到 22:00 之间随机选一个时刻。Asia/Shanghai 固定 UTC+8，无夏令时。
-// 定时任务在 19:55 触发，这里睡到目标时刻再发；手动触发则立即发布。
-// 返回 false 表示本期已过发布窗口，今天不再补发。
+// 一天内有多个窗口触发点，是否发布必须按日期固定；若每次触发都重新掷骰子，
+// 前面跳过会被后面的触发翻盘，1 到 2 天的间隔就形同虚设。
+function publishOnOneDayGap(today, probability) {
+  let h = 2166136261;
+  for (const c of today) {
+    h ^= c.charCodeAt(0);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return (h % 1000) / 1000 < probability;
+}
+
+// 触发点本身已落在北京时间 20:00-22:00 窗口内，这里只做很短的随机抖动，
+// 不再睡一两个小时。GitHub 经常把 cron 延迟数小时，长睡会撞上 job 超时被取消。
+// Asia/Shanghai 固定 UTC+8，无夏令时。
 async function waitForRandomPublishTime() {
   if (!process.env.GITHUB_ACTIONS) {
     log('not running in CI, skipping random publish-time wait');
@@ -44,26 +55,27 @@ async function waitForRandomPublishTime() {
     return true;
   }
   const now = Date.now();
-  const sh = new Date(now + 8 * 3600 * 1000);
-  const base = Date.UTC(sh.getUTCFullYear(), sh.getUTCMonth(), sh.getUTCDate(), 12, 0, 0); // 20:00 CST
-  const windowEnd = base + 120 * 60 * 1000; // 22:00 CST
+  const sh = new Date(now + 8 * 3600 * 1000); // UTC 对象，其 UTC 字段即北京时间
+  const cstHour = sh.getUTCHours();
 
-  // 定时任务被大幅延迟，已经过了 22:00：宁可今天不发，也不要半夜冒出一篇
-  if (now >= windowEnd) {
-    log('publish window (20:00-22:00 CST) already closed, skipping today');
-    return false;
-  }
-  if (now >= base) {
-    log('already inside publish window, publishing now');
+  // 不在 20:00-22:00 窗口内就立即发布。GitHub 常把 cron 延迟数小时，
+  // 若凌晨触发时还去等"今天晚上 20 点"，就会睡十几个小时撞上 job 超时被取消。
+  if (cstHour < 20 || cstHour >= 22) {
+    log(`scheduler fired at ${cstHour}:xx CST, outside the 20:00-22:00 window; publishing immediately to avoid a missed day`);
     return true;
   }
 
-  const target = base + Math.floor(Math.random() * 120) * 60 * 1000; // 20:00 至 21:59
+  const base = Date.UTC(sh.getUTCFullYear(), sh.getUTCMonth(), sh.getUTCDate(), 12, 0, 0); // 20:00 CST
+  const windowEnd = base + 120 * 60 * 1000; // 22:00 CST
+  const jitter = Math.floor(Math.random() * 10) * 60 * 1000;
+  const target = Math.min(now + jitter, windowEnd - 60 * 1000);
   const waitMs = target - now;
-  const hh = String(new Date(target + 8 * 3600 * 1000).getUTCHours()).padStart(2, '0');
-  const mm = String(new Date(target + 8 * 3600 * 1000).getUTCMinutes()).padStart(2, '0');
-  log(`waiting ${Math.round(waitMs / 60000)} min until ${hh}:${mm} CST`);
-  await new Promise((r) => setTimeout(r, waitMs));
+  if (waitMs > 0) {
+    const hh = String(new Date(target + 8 * 3600 * 1000).getUTCHours()).padStart(2, '0');
+    const mm = String(new Date(target + 8 * 3600 * 1000).getUTCMinutes()).padStart(2, '0');
+    log(`waiting ${Math.round(waitMs / 60000)} min until ${hh}:${mm} CST`);
+    await new Promise((r) => setTimeout(r, waitMs));
+  }
   return true;
 }
 
@@ -212,8 +224,8 @@ async function main() {
   const gap = daysBetween(plan.lastPublishDate, today);
   if (!force) {
     if (gap <= 0) { log('Already published today or date not advanced; skipping.'); return; }
-    if (gap === 1 && Math.random() >= (settings.singleGapPublishProbability ?? 0.5)) {
-      log('Random skip on 1-day gap; publishing next trigger.');
+    if (gap === 1 && !publishOnOneDayGap(today, settings.singleGapPublishProbability ?? 0.5)) {
+      log('Deterministic skip on 1-day gap; no publish today.');
       return;
     }
   }
