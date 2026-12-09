@@ -208,6 +208,8 @@ async function generateArticle(model, { topic, category, pubDate, lang, slug }) 
   try {
     return await attempt('');
   } catch (e1) {
+    // 限流是账号级问题，重试只会继续消耗配额，直接抛出交给 main 优雅退出。
+    if (e1.status === 429 || e1.error?.code === 'quota_rate_limited') throw e1;
     log(`${lang} first attempt failed: ${e1.message}; retrying once`);
     return await attempt(e1.message);
   }
@@ -295,4 +297,10 @@ async function main() {
   });
 }
 
-main().catch((e) => fail(e?.error?.code ? `${e.error.code}: ${e.message}` : (e.stack ?? e.message)));
+main().catch((e) => {
+  if (e?.status === 429 || e?.error?.code === 'quota_rate_limited') {
+    log('quota rate limited; skipping this run cleanly. No files were changed.');
+    process.exit(0);
+  }
+  fail(e?.error?.code ? `${e.error.code}: ${e.message}` : (e.stack ?? e.message));
+});
