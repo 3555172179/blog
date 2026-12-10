@@ -5,9 +5,9 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-12-03",
+  "lastPublishDate": "2026-12-10",
   "lastPublishedByCategory": {
-    "work": "2026-12-01",
+    "work": "2026-12-10",
     "study": "2026-12-02",
     "life": "2026-12-03"
   },
@@ -136,9 +136,9 @@
       "id": 16,
       "category": "work",
       "topic": "外贸网站该用中文还是英文",
-      "slug": null,
-      "status": "pending",
-      "publishedDate": null
+      "slug": "foreign-trade-website-language-choice",
+      "status": "published",
+      "publishedDate": "2026-12-10"
     },
     {
       "id": 17,
