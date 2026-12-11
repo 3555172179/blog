@@ -5,10 +5,10 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-12-10",
+  "lastPublishDate": "2026-12-11",
   "lastPublishedByCategory": {
     "work": "2026-12-10",
-    "study": "2026-12-02",
+    "study": "2026-12-11",
     "life": "2026-12-03"
   },
   "topics": [
@@ -144,9 +144,9 @@
       "id": 17,
       "category": "study",
       "topic": "看美剧学英语，为什么对你没用",
-      "slug": null,
-      "status": "pending",
-      "publishedDate": null
+      "slug": "watching-tv-shows-english-learning-useless",
+      "status": "published",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": 18,
