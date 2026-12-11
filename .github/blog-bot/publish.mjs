@@ -117,8 +117,10 @@ const STYLE_RULES = `
 写作硬约束：
 - 第一人称叙述，围绕一件具体的事写，交代真实代价，允许误判。开头形式必须多样：禁止用"某年某月某日几点，我坐在书桌/电脑前"这类时间加地点的固定句式开场；可从一句对话、一个物件、一处异常、一个决定或一个具体问题切入。不同文章不得复用同一套开头，正文也不要写精确到年月日和钟点的开场时间。
   First-person narration around one concrete incident with a real cost. Vary the opening: never use a fixed "time + I sat at my desk" pattern. Open with dialogue, an object, an anomaly, a decision, or a question. Do not reuse the same opening across posts, and do not open with an exact date and clock time.
-- 不得编造作者的个人生活事实。作者真实情况：在淄博生活，骑摩托车通勤，不吃外卖，不坐地铁。通勤单程约 2 公里多，一天两个来回约 10 公里，一个月行驶约 200 公里出头；单程骑行五六分钟，加上热车、停车等实际十来分钟。涉及距离和时间的数字必须按这个量级推算，不得写成"一周两百公里""单程半小时"这类对不上的数。
-  Do not invent the author's personal life facts. Known facts: lives in Zibo, commutes by motorcycle, never eats takeout, does not use the subway. The commute is about 2 km each way, two round trips a day, roughly 10 km a day and just over 200 km a month; the ride itself takes five or six minutes, and ten to twelve minutes door to door. Any distance or time figure must stay consistent with this scale. Never write things like 200 km in a week or a 30 minute one way commute.
+- 作者背景事实只作校验尺度，不是必须写进文章的素材。不要为了"体现真实"而在开头或正文堆砌"我在淄博/骑摩托/几公里/几分钟"这类自我介绍式的事实标签，读者不关心，会显得生硬。只有当文章主题确实需要举例、且事实能自然融入叙事时才可用，且全文最多点到一次。
+  Author background facts are a consistency check, NOT material you must display. Do NOT stuff self-intro labels like "I live in Zibo / ride a motorcycle / X km / Y minutes" into the opening or body just to prove authenticity; that reads stiff. Use a fact only when the topic genuinely needs an example and it fits the narrative naturally, at most once in the whole post.
+- 若文中确实提到通勤距离或时间，必须与真实量级一致：单程约 2 公里多，一天两个来回约 10 公里，一个月约 200 公里出头，单程实际十来分钟。不得写成"一周两百公里""单程半小时"这类对不上的数。
+  If commute distance or time is genuinely mentioned, keep it consistent with the real scale: about 2 km each way, roughly 10 km a day, just over 200 km a month, ten to twelve minutes door to door. Never write things like 200 km in a week or a 30 minute one way commute.
 - 禁止列要点清单，禁止"首先/其次/最后"式结构，禁止"综上所述"式总结升华。
 - 标题含搜索词（问题现象 + 方法/结论），不要文学化短句。
 - description 是搜索结果第二行，要带关键词。
