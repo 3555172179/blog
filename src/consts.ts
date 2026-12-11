@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://blog.svvvv.vip',
   author: 'Bruce Yu',
   bio: '在外贸行业做运营与业务。这里是实战复盘、学习方法、生活随笔。',
-  avatar: '/avatar.jpg',
+  avatar: '/avatar.webp',
   locale: 'zh-CN',
 };
 
