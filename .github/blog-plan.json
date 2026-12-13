@@ -5,11 +5,11 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-12-11",
+  "lastPublishDate": "2026-12-13",
   "lastPublishedByCategory": {
     "work": "2026-12-10",
     "study": "2026-12-11",
-    "life": "2026-12-03"
+    "life": "2026-12-13"
   },
   "topics": [
     {
@@ -168,9 +168,9 @@
       "id": 20,
       "category": "life",
       "topic": "给生活做减法：扔东西前先问三个问题",
-      "slug": null,
-      "status": "pending",
-      "publishedDate": null
+      "slug": "declutter-three-questions-before-throwing",
+      "status": "published",
+      "publishedDate": "2026-12-13"
     }
   ],
   "backlog": [
