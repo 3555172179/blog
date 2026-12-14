@@ -5,9 +5,9 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-12-13",
+  "lastPublishDate": "2026-12-14",
   "lastPublishedByCategory": {
-    "work": "2026-12-10",
+    "work": "2026-12-14",
     "study": "2026-12-11",
     "life": "2026-12-13"
   },
@@ -152,9 +152,9 @@
       "id": 18,
       "category": "work",
       "topic": "双语网站内容怎么组织",
-      "slug": null,
-      "status": "pending",
-      "publishedDate": null
+      "slug": "bilingual-website-content-organization",
+      "status": "published",
+      "publishedDate": "2026-12-14"
     },
     {
       "id": 19,
