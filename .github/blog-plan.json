@@ -5,10 +5,10 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-12-14",
+  "lastPublishDate": "2026-12-16",
   "lastPublishedByCategory": {
     "work": "2026-12-14",
-    "study": "2026-12-11",
+    "study": "2026-12-16",
     "life": "2026-12-13"
   },
   "topics": [
@@ -160,9 +160,9 @@
       "id": 19,
       "category": "study",
       "topic": "英文日记写什么，才不会三天放弃",
-      "slug": null,
-      "status": "pending",
-      "publishedDate": null
+      "slug": "english-diary-topics-not-quit",
+      "status": "published",
+      "publishedDate": "2026-12-16"
     },
     {
       "id": 20,
