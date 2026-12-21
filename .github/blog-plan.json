@@ -171,36 +171,85 @@
       "slug": "declutter-three-questions-before-throwing",
       "status": "published",
       "publishedDate": "2026-12-13"
+    },
+    {
+      "id": 21,
+      "category": "work",
+      "topic": "独立站要不要放博客，写了给谁看",
+      "status": "pending"
+    },
+    {
+      "id": 22,
+      "category": "work",
+      "topic": "网站图片优化：客户在慢网络里打开你的站",
+      "status": "pending"
+    },
+    {
+      "id": 23,
+      "category": "work",
+      "topic": "报价单里顺序和有效期的影响",
+      "status": "pending"
+    },
+    {
+      "id": 24,
+      "category": "work",
+      "topic": "网站统计该看哪几个数字",
+      "status": "pending"
+    },
+    {
+      "id": 25,
+      "category": "work",
+      "topic": "首页没有询价的原因，多数不是设计",
+      "status": "pending"
+    },
+    {
+      "id": 26,
+      "category": "work",
+      "topic": "建站工具怎么选：先想清楚谁来维护",
+      "status": "pending"
+    },
+    {
+      "id": 27,
+      "category": "work",
+      "topic": "怎么让文章不像 AI 写的",
+      "status": "pending"
+    },
+    {
+      "id": 28,
+      "category": "study",
+      "topic": "英文邮件里怎么礼貌地催付款",
+      "status": "pending"
+    },
+    {
+      "id": 29,
+      "category": "life",
+      "topic": "下班后怎么把工作切换到生活",
+      "status": "pending"
+    },
+    {
+      "id": 30,
+      "category": "study",
+      "topic": "和客户开会听不懂时，怎么问才不尴尬",
+      "status": "pending"
+    },
+    {
+      "id": 31,
+      "category": "life",
+      "topic": "一个人做外贸，怎么安排每天的固定动作",
+      "status": "pending"
+    },
+    {
+      "id": 32,
+      "category": "study",
+      "topic": "产品英文描述：别再逐字翻译中文参数",
+      "status": "pending"
+    },
+    {
+      "id": 33,
+      "category": "life",
+      "topic": "周末花半小时整理下周要跟进的事",
+      "status": "pending"
     }
   ],
-  "backlog": [
-    {
-      "category": "work",
-      "topic": "独立站要不要放博客，写了给谁看"
-    },
-    {
-      "category": "work",
-      "topic": "网站图片优化：客户在慢网络里打开你的站"
-    },
-    {
-      "category": "work",
-      "topic": "报价单里顺序和有效期的影响"
-    },
-    {
-      "category": "work",
-      "topic": "网站统计该看哪几个数字"
-    },
-    {
-      "category": "work",
-      "topic": "首页没有询价的原因，多数不是设计"
-    },
-    {
-      "category": "work",
-      "topic": "建站工具怎么选：先想清楚谁来维护"
-    },
-    {
-      "category": "work",
-      "topic": "怎么让文章不像 AI 写的"
-    }
-  ]
+  "backlog": []
 }
