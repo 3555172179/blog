@@ -5,9 +5,9 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-12-16",
+  "lastPublishDate": "2026-12-22",
   "lastPublishedByCategory": {
-    "work": "2026-12-14",
+    "work": "2026-12-22",
     "study": "2026-12-16",
     "life": "2026-12-13"
   },
@@ -176,7 +176,9 @@
       "id": 21,
       "category": "work",
       "topic": "独立站要不要放博客，写了给谁看",
-      "status": "pending"
+      "status": "published",
+      "publishedDate": "2026-12-22",
+      "slug": "independent-site-blog-audience"
     },
     {
       "id": 22,
