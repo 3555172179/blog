@@ -11,8 +11,8 @@ const PLAN_PATH = join(REPO_ROOT, '.github', 'blog-plan.json');
 const CONTENT_DIR = join(REPO_ROOT, 'src', 'content');
 
 const publicConfig = {
-  endpoint: 'https://blog-updater.app.workbuddy.host',
-  publishableKey: 'wbpk_pTqA4XiFLJTJE8D5jdQvLx_Q3bP3w1S1dU86sBMU15jeZoR7XiQ9F68',
+  endpoint: 'https://blog-updater-20597.app.workbuddy.host',
+  publishableKey: 'wbpk_UEL24iNzMZsCd0hZ3wwCWO_GGOErhr41lic6NordSBQ9Nj7YzgSGroE',
 };
 
 const cloud = createWorkBuddyCloud({

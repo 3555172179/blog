@@ -34,6 +34,13 @@ const lastmod = collectLastmod();
 // https://astro.build/config
 export default defineConfig({
   site: SITE.url,
+  // WorkBuddy 云服务沙箱要求监听 0.0.0.0，并使用注入的 PORT。
+  // 本地未设置 PORT 时仍使用 Astro 默认端口。
+  server: {
+    host: '0.0.0.0',
+    port: Number(process.env.PORT) || 4321,
+    allowedHosts: true,
+  },
   i18n: {
     defaultLocale: 'zh',
     locales: ['zh', 'en'],
