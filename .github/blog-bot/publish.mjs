@@ -104,13 +104,67 @@ async function chatOnce(model, system, user) {
   return answer.trim();
 }
 
+// 模型偶尔会在 JSON 字符串里写裸换行，或漏转义引号，直接 JSON.parse 就失败。
+// 这里用一个最小状态机把字符串内部的裸换行转成 \n，再解析一次。
+function repairJsonStrings(src) {
+  let out = '';
+  let inString = false;
+  let escaped = false;
+  for (const ch of src) {
+    if (inString) {
+      if (escaped) {
+        out += ch;
+        escaped = false;
+        continue;
+      }
+      if (ch === '\\') {
+        out += ch;
+        escaped = true;
+        continue;
+      }
+      if (ch === '"') {
+        out += ch;
+        inString = false;
+        continue;
+      }
+      if (ch === '\n') {
+        out += '\\n';
+        continue;
+      }
+      if (ch === '\r') continue;
+      if (ch === '\t') {
+        out += '\\t';
+        continue;
+      }
+      out += ch;
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+      out += ch;
+      continue;
+    }
+    out += ch;
+  }
+  return out;
+}
+
 function extractJson(text) {
   const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/);
   const raw = fenced ? fenced[1] : text;
   const start = raw.indexOf('{');
   const end = raw.lastIndexOf('}');
   if (start === -1 || end === -1) throw new Error('no JSON object found in model output');
-  return JSON.parse(raw.slice(start, end + 1));
+  const slice = raw.slice(start, end + 1);
+  try {
+    return JSON.parse(slice);
+  } catch {
+    try {
+      return JSON.parse(repairJsonStrings(slice));
+    } catch {
+      throw new Error('model output is not valid JSON even after repair');
+    }
+  }
 }
 
 const STYLE_RULES = `
@@ -189,32 +243,47 @@ function uniqueSlug(slug, lang) {
   return candidate;
 }
 
-async function generateArticle(model, { topic, category, pubDate, lang, slug }) {
-  const attempt = async (extraError) => {
+async function generateArticle(model, settings, { topic, category, pubDate, lang, slug }) {
+  const JSON_HINT = lang === 'zh'
+    ? '\n另外：上次输出不是合法 JSON（常见原因是字符串里有未转义的换行或引号）。这次务必只输出一个合法 JSON 对象，所有换行写成 \\n，字段值内部的引号要转义。'
+    : '\nAlso: the previous output was not valid JSON (usually unescaped newlines or quotes inside strings). This time output exactly one valid JSON object, write newlines as \\n, and escape any quotes inside values.';
+
+  const attempt = async (modelName, extraError) => {
+    const hint = (extraError ? `\n注意，上次输出有以下问题，必须修正：${extraError}` : '') + JSON_HINT;
     if (lang === 'zh') {
-      const user = `选题：${topic}\n板块（category 字段值）：${category}\n发布日期：${pubDate}\n请按系统规则写这篇中文文章。${extraError ? `\n注意，上次输出有以下问题，必须修正：${extraError}` : ''}`;
-      const raw = await chatOnce(model, zhSystem, user);
+      const user = `选题：${topic}\n板块（category 字段值）：${category}\n发布日期：${pubDate}\n请按系统规则写这篇中文文章。${hint}`;
+      const raw = await chatOnce(modelName, zhSystem, user);
       const parsed = extractJson(raw);
       const check = validateArticle(parsed, { lang, category, pubDate });
       if (check.errs.length) throw new Error(check.errs.join('; '));
       return check;
     }
-    const user = `Topic (as previously decided for the Chinese version): ${topic}\nCategory (frontmatter category value): ${category}\nPublish date: ${pubDate}\nUse this exact URL slug (do not change it, the Chinese version already uses it): ${slug}\nWrite the English article as its own piece, not a word-for-word translation of a Chinese draft. ${extraError ? `\nImportant, fix these problems from the previous output: ${extraError}` : ''}`;
-    const raw = await chatOnce(model, enSystem, user);
+    const user = `Topic (as previously decided for the Chinese version): ${topic}\nCategory (frontmatter category value): ${category}\nPublish date: ${pubDate}\nUse this exact URL slug (do not change it, the Chinese version already uses it): ${slug}\nWrite the English article as its own piece, not a word-for-word translation of a Chinese draft. ${hint}`;
+    const raw = await chatOnce(modelName, enSystem, user);
     const parsed = extractJson(raw);
     const check = validateArticle(parsed, { lang, category, pubDate });
     if (check.errs.length) throw new Error(check.errs.join('; '));
     return check;
   };
 
-  try {
-    return await attempt('');
-  } catch (e1) {
-    // 限流是账号级问题，重试只会继续消耗配额，直接抛出交给 main 优雅退出。
-    if (e1.status === 429 || e1.error?.code === 'quota_rate_limited') throw e1;
-    log(`${lang} first attempt failed: ${e1.message}; retrying once`);
-    return await attempt(e1.message);
+  const models = [model, ...(settings.fallbackModel && settings.fallbackModel !== model ? [settings.fallbackModel] : [])]
+    .filter(Boolean);
+
+  let lastErr;
+  for (const m of models) {
+    for (let i = 0; i < 2; i += 1) {
+      try {
+        return await attempt(m, i === 0 ? '' : lastErr?.message);
+      } catch (e) {
+        // 限流是账号级问题，重试和换模型都无意义，直接抛出交给 main 优雅退出。
+        if (e.status === 429 || e.error?.code === 'quota_rate_limited') throw e;
+        lastErr = e;
+        log(`${lang} attempt ${i + 1} with ${m} failed: ${e.message}`);
+      }
+    }
+    if (models.indexOf(m) < models.length - 1) log(`${lang} switching to fallback model`);
   }
+  throw lastErr;
 }
 
 // ---------- main ----------
@@ -255,11 +324,11 @@ async function main() {
   const model = await pickModel(settings);
   log('using model:', model);
 
-  const zh = await generateArticle(model, { topic: target.topic, category: target.category, pubDate: today, lang: 'zh' });
+  const zh = await generateArticle(model, settings, { topic: target.topic, category: target.category, pubDate: today, lang: 'zh' });
   const finalSlug = uniqueSlug(zh.slugInput ?? zh.slug ?? '', 'zh');
   log('slug:', finalSlug, '| zh title:', zh.title);
 
-  const en = await generateArticle(model, { topic: target.topic, category: target.category, pubDate: today, lang: 'en', slug: finalSlug });
+  const en = await generateArticle(model, settings, { topic: target.topic, category: target.category, pubDate: today, lang: 'en', slug: finalSlug });
 
   const zhPath = join(CONTENT_DIR, 'zh', 'blog', `${finalSlug}.md`);
   const enPath = join(CONTENT_DIR, 'en', 'blog', `${finalSlug}.md`);
