@@ -5,9 +5,9 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-12-24",
+  "lastPublishDate": "2026-12-30",
   "lastPublishedByCategory": {
-    "work": "2026-12-22",
+    "work": "2026-12-30",
     "study": "2026-12-24",
     "life": "2026-12-13"
   },
@@ -184,7 +184,9 @@
       "id": 22,
       "category": "work",
       "topic": "网站图片优化：客户在慢网络里打开你的站",
-      "status": "pending"
+      "status": "published",
+      "publishedDate": "2026-12-30",
+      "slug": "website-image-optimization-slow-network"
     },
     {
       "id": 23,
