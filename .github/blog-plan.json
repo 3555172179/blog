@@ -5,10 +5,10 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2026-12-30",
+  "lastPublishDate": "2027-01-01",
   "lastPublishedByCategory": {
     "work": "2026-12-30",
-    "study": "2026-12-24",
+    "study": "2027-01-01",
     "life": "2026-12-13"
   },
   "topics": [
@@ -236,7 +236,9 @@
       "id": 30,
       "category": "study",
       "topic": "和客户开会听不懂时，怎么问才不尴尬",
-      "status": "pending"
+      "status": "published",
+      "publishedDate": "2027-01-01",
+      "slug": "client-meeting-cant-understand-questions"
     },
     {
       "id": 31,
