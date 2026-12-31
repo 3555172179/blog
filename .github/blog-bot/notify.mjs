@@ -2,6 +2,22 @@
 // Both are optional and read from env: SERVERCHAN_SENDKEY / PUSHPLUS_TOKEN.
 // Notification is best-effort: it must never fail an already-successful publish.
 
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Local manual runs have no GitHub Actions secrets, so allow a git-ignored
+// project-root .env.local (KEY=value lines) to supply the notification keys.
+// Existing process.env values (CI secrets) always win.
+const envFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.env.local');
+if (fs.existsSync(envFile)) {
+  for (const line of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+    if (!m || !m[2]) continue;
+    if (!process.env[m[1]]) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
+  }
+}
+
 const SITE_URL = 'https://blog.svvvv.vip';
 const log = (...args) => console.log('[blog-bot]', ...args);
 const mask = (value, secret) => (secret ? String(value ?? '').split(secret).join('***') : String(value ?? ''));
