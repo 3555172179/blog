@@ -5,11 +5,11 @@
     "maxCategoryIdleDays": 7,
     "singleGapPublishProbability": 0.5
   },
-  "lastPublishDate": "2027-01-01",
+  "lastPublishDate": "2027-01-02",
   "lastPublishedByCategory": {
     "work": "2026-12-30",
     "study": "2027-01-01",
-    "life": "2026-12-13"
+    "life": "2027-01-02"
   },
   "topics": [
     {
@@ -230,7 +230,9 @@
       "id": 29,
       "category": "life",
       "topic": "下班后怎么把工作切换到生活",
-      "status": "pending"
+      "status": "published",
+      "publishedDate": "2027-01-02",
+      "slug": "switch-work-to-life-after-work"
     },
     {
       "id": 30,
